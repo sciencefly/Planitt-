@@ -1,0 +1,1296 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Planit — Under Maintenance</title>
+  <meta name="author" content="Shefi">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#140c36">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #140c36;
+      --tx: #ffffff;
+      --mu: #b8aff0;
+      --vi: #a78bfa;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--tx);
+      font: 15px/1.5 var(--mono);
+      overflow-x: hidden;
+    }
+
+    body {
+      background: transparent; /* html paints --bg; an opaque body would cover the sky, stars and comets */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 100dvh;
+      padding: calc(env(safe-area-inset-top, 0px) + 22px) 24px calc(env(safe-area-inset-bottom, 0px) + 28px);
+    }
+
+    /* Reference-matched Cosmic Violet Backdrop */
+    .sky {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      background:
+        radial-gradient(65% 45% at 50% 62%, rgba(124, 92, 246, 0.42), transparent 72%),
+        radial-gradient(80% 50% at 50% 0%, #120a33 0%, transparent 70%),
+        linear-gradient(180deg, #120a33 0%, #24175e 52%, #3a268c 78%, #1c1147 100%);
+    }
+
+    #stars, #comet {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Top PLANIT Orbital Logo (exact match to reference pic) */
+    .brand-header {
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      flex: none;
+      display: block;
+    }
+
+    .brand-word {
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.36em;
+      padding-left: 0.36em;
+      color: #ffffff;
+      text-transform: uppercase;
+    }
+
+    /* Main Minimal Stage */
+    .stage-wrap {
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin: auto 0;
+    }
+
+    .scene-box {
+      position: relative;
+      width: min(92vw, 390px);
+      aspect-ratio: 240 / 195;
+      margin: 0 auto 18px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .scene-box svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      padding-left: 0.24em;
+      text-transform: uppercase;
+      color: #c4b5fd;
+      margin-bottom: 10px;
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #c4b5fd;
+      box-shadow: 0 0 10px #c4b5fd;
+      animation: pulseDot 2.2s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.75); }
+    }
+
+    /* Code window: the "go have a cup of tea" message */
+    .code-card {
+      width: 100%;
+      max-width: 420px;
+      margin: 2px auto 0;
+      text-align: left;
+      background: rgba(20, 12, 54, 0.55);
+      border: 1px solid rgba(196, 181, 253, 0.2);
+      border-radius: 12px;
+      box-shadow: 0 10px 40px rgba(13, 7, 36, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+      overflow: hidden;
+    }
+
+    .code-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 12px;
+      border-bottom: 1px solid rgba(196, 181, 253, 0.14);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      color: rgba(214, 208, 255, 0.55);
+    }
+
+    .code-bar i { width: 7px; height: 7px; border-radius: 50%; display: block; }
+    .code-bar i:nth-child(1) { background: #f59e0b; }
+    .code-bar i:nth-child(2) { background: #c4b5fd; }
+    .code-bar i:nth-child(3) { background: #7c5cf6; }
+    .code-bar span { margin-left: auto; }
+
+    h1.code {
+      margin: 0;
+      padding: 14px 14px 16px;
+      font-family: var(--mono);
+      font-size: clamp(11px, 3.3vw, 15px);
+      font-weight: 500;
+      line-height: 1.95;
+      letter-spacing: 0;
+      color: #ffffff;
+    }
+
+    .row { display: flex; align-items: center; gap: 14px; }
+    .ln { width: 1ch; text-align: right; color: rgba(184, 175, 240, 0.35); user-select: none; }
+
+    .type {
+      display: inline-block;
+      box-sizing: content-box;
+      flex: none;
+      overflow: hidden;
+      white-space: nowrap;
+      width: 0;
+      border-right: 2px solid transparent;
+    }
+
+    .t1 { animation: type 0.9s steps(31) 0.9s forwards, caret 0.9s linear 0.9s forwards; }
+    .t2 { animation: type 1.2s steps(34) 1.9s forwards, caret 1.2s linear 1.9s forwards; }
+    .t3 { animation: type 0.5s steps(12) 3.2s forwards, blink 1s steps(1, end) 3.2s infinite; }
+
+    @keyframes type { to { width: var(--n); } }
+    .t1 { --n: 31ch; } .t2 { --n: 34ch; } .t3 { --n: 12ch; }
+
+    @keyframes caret {
+      0%, 99.9% { border-right-color: var(--vi); }
+      100% { border-right-color: transparent; }
+    }
+
+    @keyframes blink {
+      0%, 100% { border-right-color: var(--vi); }
+      50% { border-right-color: transparent; }
+    }
+
+    .c { color: rgba(184, 175, 240, 0.6); font-style: italic; }
+    .k { color: #a78bfa; }
+    .f { color: #ffffff; }
+    .s { color: #f59e0b; }
+    .p { color: #b8aff0; }
+
+    .cup { width: 18px; height: 16px; flex: none; opacity: 0; animation: fadeIn 0.6s ease 3.8s forwards; }
+    .steam { transform-box: fill-box; animation: steam 2.4s ease-in-out infinite; }
+    .steam.b { animation-delay: 1.1s; }
+
+    @keyframes fadeIn { to { opacity: 1; } }
+    @keyframes steam {
+      0% { opacity: 0; transform: translateY(2px); }
+      50% { opacity: 0.85; }
+      100% { opacity: 0; transform: translateY(-2px); }
+    }
+
+    /* Subtle code-font signature at bottom */
+    .sig {
+      text-align: center;
+      font-family: var(--mono);
+      font-size: 10px;
+      line-height: 1.4;
+      letter-spacing: 0.32em;
+      padding-left: 0.32em;
+      text-transform: uppercase;
+      color: rgba(214, 208, 255, 0.58);
+      margin-top: 16px;
+    }
+
+    .sig::before {
+      content: "";
+      display: block;
+      width: 24px;
+      height: 1px;
+      margin: 0 auto 10px;
+      background: linear-gradient(90deg, transparent, rgba(196, 181, 253, 0.65), transparent);
+    }
+
+    .sig b {
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    /* Scene 5: Final Resting Loop */
+    .state-reading #breathe {
+      animation: astroBreathe 4.2s ease-in-out infinite;
+    }
+
+    #nod { transform-origin: 48px 59px; }
+    #rustle { transform-origin: 21px 22px; }
+
+    .state-reading #nod {
+      animation: astroReadNod 5.6s ease-in-out infinite;
+    }
+
+    .state-reading #rustle {
+      animation: paperRustle 4.2s ease-in-out infinite;
+    }
+
+    @keyframes astroBreathe {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-1.2px); }
+    }
+
+    @keyframes astroReadNod {
+      0%, 100% { transform: translate(0px, 1.5px) rotate(2deg); }
+      35% { transform: translate(0.4px, 2px) rotate(4deg); }
+      70% { transform: translate(-0.4px, 1.2px) rotate(1deg); }
+    }
+
+    @keyframes paperRustle {
+      0%, 100% { transform: translate(0px, 0px) scale(1); }
+      50% { transform: translate(0px, -1.5px) scale(1.012); }
+    }
+
+    .blink-eye {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: eyeBlink 4.8s infinite;
+    }
+
+    @keyframes eyeBlink {
+      0%, 93%, 100% { transform: scaleY(1); }
+      96% { transform: scaleY(0.12); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .badge-dot,
+      .state-reading #breathe,
+      .state-reading #nod,
+      .state-reading #rustle,
+      .blink-eye,
+      .steam {
+        animation: none !important;
+      }
+
+      .type { width: auto !important; animation: none !important; border-right-color: transparent !important; }
+      .cup { opacity: 1 !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="sky" aria-hidden="true"></div>
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <canvas id="comet" aria-hidden="true"></canvas>
+
+  <!-- Planit Orbital Ring + Dot Logo from Reference -->
+  <header class="brand-header">
+    <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <circle cx="15" cy="17" r="10.5" stroke="#9e95d8" stroke-width="2.3"/>
+      <circle cx="24.5" cy="7.5" r="2.7" fill="#ffffff"/>
+    </svg>
+    <span class="brand-word">PLANIT</span>
+  </header>
+
+  <main class="stage-wrap">
+    <div class="scene-box" id="scene-box" role="img" aria-label="Animated Planit isometric astronaut walking in, sitting on a vintage wooden chair, and reading a newspaper.">
+      <svg id="story-svg" viewBox="0 0 240 195" shape-rendering="crispEdges">
+        <defs>
+          <radialGradient id="floorGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#c4b5fd" stop-opacity="0.26"/>
+            <stop offset="70%" stop-color="#7c5cf6" stop-opacity="0.06"/>
+            <stop offset="100%" stop-color="#140c36" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="fireGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.55"/>
+            <stop offset="60%" stop-color="#f59e0b" stop-opacity="0.16"/>
+            <stop offset="100%" stop-color="#ea580c" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <!-- Ground Glow & Shadow -->
+        <ellipse cx="120" cy="176" rx="84" ry="11" fill="url(#floorGlow)"/>
+        <ellipse cx="120" cy="176" rx="56" ry="4" fill="#0d0724" opacity="0.65"/>
+
+        <!-- =====================================================
+             VINTAGE WOODEN CHAIR (Isometric / Blocky Aesthetic)
+              ===================================================== -->
+        <g id="chair" transform="translate(285, 96)">
+          <!-- Chair ground shadow -->
+          <rect x="-3" y="76" width="50" height="4" fill="#0d0724" opacity="0.6"/>
+
+          <!-- Back-side legs (darker wood for 3D depth) -->
+          <rect x="6" y="45" width="5" height="33" fill="#4f2a17"/>
+          <rect x="33" y="45" width="5" height="33" fill="#4f2a17"/>
+          <rect x="9" y="62" width="26" height="3" fill="#422111"/>
+
+          <!-- Vintage Slatted Backrest -->
+          <rect x="0" y="0" width="7" height="45" fill="#7c472b"/>
+          <rect x="1" y="0" width="2" height="45" fill="#9c5d3b"/>
+          <!-- Ornamental top crown rail -->
+          <rect x="-2" y="-3" width="11" height="5" fill="#8f5334"/>
+          <rect x="-1" y="-5" width="9" height="2" fill="#ab6844"/>
+          <!-- Backrest slats -->
+          <rect x="2" y="10" width="6" height="6" fill="#6b3b22"/>
+          <rect x="2" y="24" width="6" height="6" fill="#6b3b22"/>
+
+          <!-- Vintage Plum-Purple Cushion & Carved Seat -->
+          <rect x="2" y="37" width="42" height="4" fill="#5b3678"/>
+          <rect x="4" y="36" width="38" height="2" fill="#8457a8"/>
+          <rect x="0" y="41" width="46" height="7" fill="#8c5132"/>
+          <rect x="0" y="41" width="46" height="2" fill="#ab6844"/>
+          <rect x="0" y="46" width="46" height="2" fill="#5e321b"/>
+
+          <!-- Front-side legs -->
+          <rect x="2" y="48" width="6" height="30" fill="#7c472b"/>
+          <rect x="2" y="48" width="2" height="30" fill="#9c5d3b"/>
+          <rect x="38" y="48" width="6" height="30" fill="#7c472b"/>
+          <rect x="38" y="48" width="2" height="30" fill="#9c5d3b"/>
+          <rect x="8" y="65" width="30" height="4" fill="#6b3b22"/>
+        </g>
+
+        <!-- =====================================================
+             PLANIT CHARACTER (Exact match to reference pic!)
+             - White isometric 3D boxy helmet + body (#ffffff)
+             - Lavender/violet 3D depth shading (#9892cf / #7670b0)
+             - Orange antenna tip (#f59e0b / #d97706) + grey stem
+             - Dark navy visor (#18123b) with white L-corner glint
+               and white pixel smiley eyes & mouth
+             - Chest console with dark screen, orange + 2 lavender buttons
+             - Violet boots (#7b74b8 / #57508f)
+             ===================================================== -->
+        <g id="astro" transform="translate(-105, 44)">
+          <!-- Ground Shadow -->
+          <ellipse id="astro-shadow" cx="48" cy="130" rx="25" ry="3.8" fill="#0d0724" opacity="0.6"/>
+
+          <!-- BACK LEG (Left leg in 3/4 isometric perspective) -->
+          <g id="leg-back">
+            <rect x="33" y="100" width="13" height="20" fill="#d9d6f2"/>
+            <rect x="33" y="100" width="4" height="20" fill="#9892cf"/>
+            <!-- Violet Boot -->
+            <rect x="31" y="118" width="17" height="7" fill="#6b64a8"/>
+            <rect x="31" y="118" width="4" height="7" fill="#524b87"/>
+            <rect x="31" y="123" width="17" height="2" fill="#443e73"/>
+          </g>
+
+          <!-- FRONT LEG (Right leg in 3/4 isometric perspective) -->
+          <g id="leg-front">
+            <rect x="50" y="100" width="14" height="20" fill="#ffffff"/>
+            <rect x="50" y="100" width="4" height="20" fill="#b8b3e6"/>
+            <!-- Violet Boot -->
+            <rect x="49" y="118" width="18" height="7" fill="#7c75bd"/>
+            <rect x="49" y="118" width="4" height="7" fill="#5d5699"/>
+            <rect x="49" y="123" width="18" height="2" fill="#4b4580"/>
+          </g>
+
+          <!-- UPPER BODY GROUP -->
+          <g id="astro-upper">
+            <g id="breathe">
+
+            <!-- Back Arm (Left arm, 3/4 side) -->
+            <g id="arm-back">
+              <rect x="61" y="63" width="11" height="25" fill="#e6e4fa"/>
+              <rect x="61" y="85" width="11" height="7" fill="#7c75bd"/>
+            </g>
+
+            <!-- Isometric Torso (3D Left Shade + Bright White Front) -->
+            <rect x="24" y="61" width="9" height="39" fill="#9892cf"/>
+            <rect x="33" y="61" width="34" height="39" fill="#ffffff"/>
+            <!-- Subtle underside torso shadow -->
+            <rect x="24" y="97" width="43" height="3" fill="#7670b0"/>
+
+            <!-- Chest Control Panel (Exact match to reference pic) -->
+            <rect x="37" y="68" width="24" height="17" fill="#18123b"/>
+            <!-- Top row of 3 square buttons: Orange, Light Lavender, Lavender -->
+            <rect x="40" y="71" width="5" height="4" fill="#f59e0b"/>
+            <rect x="47" y="71" width="4" height="4" fill="#c4b5fd"/>
+            <rect x="53" y="71" width="4" height="4" fill="#9892cf"/>
+            <!-- Bottom horizontal bar inside console -->
+            <rect x="40" y="78" width="17" height="3" fill="#9892cf"/>
+
+            <!-- HEAD & HELMET (Exact match to reference pic) -->
+            <g id="astro-head">
+              <g id="nod">
+              <!-- Antenna Stem & Orange Cube Tip -->
+              <rect x="46" y="0" width="3" height="8" fill="#9892cf"/>
+              <rect x="44" y="-5" width="7" height="5" fill="#f59e0b"/>
+              <rect x="44" y="-5" width="2" height="5" fill="#d97706"/>
+
+              <!-- 3D Isometric Helmet Box (Left shaded side + White front) -->
+              <rect x="17" y="8" width="10" height="53" fill="#9892cf"/>
+              <rect x="27" y="8" width="44" height="53" fill="#ffffff"/>
+              <!-- Bottom rim shadow -->
+              <rect x="17" y="59" width="54" height="2" fill="#7670b0"/>
+
+              <!-- Dark Navy Visor Screen (#18123b) -->
+              <rect x="32" y="15" width="34" height="38" fill="#18123b"/>
+
+              <!-- Top-left L-shaped white visor reflection -->
+              <rect x="35" y="18" width="7" height="2.5" fill="#ffffff"/>
+              <rect x="35" y="18" width="2.5" height="7" fill="#ffffff"/>
+
+              <!-- Pixel Eyes & Smiley Mouth -->
+              <g id="astro-face">
+                <g class="blink-eye">
+                  <rect x="41" y="31" width="4" height="4.5" fill="#ffffff"/>
+                  <rect x="54" y="31" width="4" height="4.5" fill="#ffffff"/>
+                </g>
+                <!-- Pixel Smiley -->
+                <rect x="42" y="39" width="3" height="3" fill="#ffffff"/>
+                <rect x="54" y="39" width="3" height="3" fill="#ffffff"/>
+                <rect x="45" y="42" width="9" height="3" fill="#ffffff"/>
+              </g>
+              <!-- Panic face (shown when the newspaper catches fire) -->
+              <g id="face-panic" display="none">
+                <rect x="40" y="28" width="7" height="8" fill="#ffffff"/>
+                <rect x="53" y="28" width="7" height="8" fill="#ffffff"/>
+                <rect x="43" y="31" width="2" height="3" fill="#18123b"/>
+                <rect x="56" y="31" width="2" height="3" fill="#18123b"/>
+                <rect x="44" y="39" width="10" height="7" fill="#ffffff"/>
+                <rect x="46" y="41" width="6" height="3" fill="#18123b"/>
+                <rect x="62" y="20" width="2" height="4" fill="#c4b5fd"/>
+              </g>
+              </g>
+            </g>
+
+            <!-- FOLDED NEWSPAPER (Tucked under front arm during Scenes 1-3) -->
+            <g id="paper-folded" transform="translate(30, 79) rotate(-12)">
+              <rect x="0" y="0" width="25" height="14" fill="#ffffff"/>
+              <rect x="0" y="0" width="25" height="3" fill="#c4b5fd"/>
+              <rect x="3" y="5" width="13" height="2" fill="#7670b0"/>
+              <rect x="3" y="8.5" width="19" height="1.5" fill="#9892cf"/>
+              <rect x="3" y="11.5" width="15" height="1.5" fill="#9892cf"/>
+              <rect x="0" y="13" width="25" height="2" fill="#7670b0"/>
+            </g>
+
+            <!-- FRONT ARM (Left-side isometric white arm with purple cuff) -->
+            <g id="arm-front">
+              <rect x="19" y="63" width="4" height="25" fill="#9892cf"/>
+              <rect x="23" y="63" width="9" height="25" fill="#ffffff"/>
+              <!-- Violet Glove / Cuff (matches reference pic) -->
+              <rect x="19" y="86" width="4" height="7" fill="#524b87"/>
+              <rect x="23" y="86" width="9" height="7" fill="#7c75bd"/>
+            </g>
+
+            <!-- UNFOLDED NEWSPAPER (Opens in Scene 4 & stays in Scene 5) -->
+            <g id="paper-open" transform="translate(62, 58) scale(0.05, 0.7)" opacity="0">
+              <g id="rustle">
+              <polygon points="0,3 21,0 21,40 0,43" fill="#ffffff"/>
+              <polygon points="21,0 42,3 42,43 21,40" fill="#e4e0fa"/>
+              <rect x="20.5" y="0" width="1.5" height="40" fill="#9892cf"/>
+
+              <!-- Left Page Header & Lines -->
+              <rect x="3" y="5" width="15" height="3" fill="#7c5cf6"/>
+              <rect x="3" y="10.5" width="6.5" height="7.5" fill="#a78bfa" opacity="0.7"/>
+              <rect x="11.5" y="10.5" width="6.5" height="2" fill="#57508f"/>
+              <rect x="11.5" y="14.5" width="6.5" height="2" fill="#57508f"/>
+              <rect x="3" y="21" width="15" height="1.8" fill="#7670b0"/>
+              <rect x="3" y="25" width="13" height="1.8" fill="#7670b0"/>
+              <rect x="3" y="29" width="15" height="1.8" fill="#7670b0"/>
+              <rect x="3" y="33" width="10" height="1.8" fill="#7670b0"/>
+
+              <!-- Right Page Columns -->
+              <rect x="24" y="5" width="14" height="2.5" fill="#18123b"/>
+              <rect x="24" y="10" width="14" height="1.8" fill="#7670b0"/>
+              <rect x="24" y="14" width="12" height="1.8" fill="#7670b0"/>
+              <rect x="24" y="18" width="14" height="1.8" fill="#7670b0"/>
+              <rect x="24" y="22.5" width="14" height="8" fill="#c4b5fd" opacity="0.5"/>
+              <rect x="24" y="33.5" width="11" height="1.8" fill="#7670b0"/>
+
+              <!-- Violet Gloved Hands holding edges -->
+              <rect x="-3" y="19" width="4.5" height="8" fill="#7c75bd"/>
+              <rect x="40.5" y="19" width="4.5" height="8" fill="#7c75bd"/>
+              <polygon id="paper-char" points="0,3 21,0 42,3 42,43 21,40 0,43" fill="#24100f" opacity="0"/>
+              </g>
+            </g>
+
+            </g>
+          </g>
+        </g>
+        <!-- Fire FX lives in world space so flames trail behind him -->
+        <g id="fx" pointer-events="none">
+          <circle id="fire-glow" cx="120" cy="100" r="34" fill="url(#fireGlow)" opacity="0"/>
+        </g>
+      </svg>
+    </div>
+
+    <div class="badge">
+      <span class="badge-dot"></span>
+      <span>App Under Maintenance</span>
+    </div>
+
+    <div class="code-card">
+      <div class="code-bar" aria-hidden="true"><i></i><i></i><i></i><span>tea.js</span></div>
+      <h1 class="code" aria-label="Go have a cup of tea, bud. Back soon.">
+        <span class="row" aria-hidden="true"><span class="ln">1</span><span class="type t1 c">// planit is getting an upgrade</span></span>
+        <span class="row" aria-hidden="true"><span class="ln">2</span><span class="type t2"><span class="k">await</span> <span class="f">goHave</span><span class="p">(</span><span class="s">"cup of tea"</span><span class="p">,</span> <span class="s">"bud"</span><span class="p">);</span></span></span>
+        <span class="row" aria-hidden="true"><span class="ln">3</span><span class="type t3 c">// back soon</span>
+          <svg class="cup" viewBox="0 0 18 16" shape-rendering="crispEdges" fill="none">
+            <rect class="steam" x="5" y="0" width="1" height="3" fill="#c4b5fd"/>
+            <rect class="steam b" x="9" y="0" width="1" height="3" fill="#c4b5fd"/>
+            <rect x="2" y="5" width="11" height="8" fill="#ffffff"/>
+            <rect x="2" y="5" width="2" height="8" fill="#b8b3e6"/>
+            <rect x="3" y="6" width="9" height="1" fill="#f59e0b"/>
+            <rect x="13" y="6" width="3" height="1" fill="#ffffff"/>
+            <rect x="15" y="6" width="1" height="4" fill="#ffffff"/>
+            <rect x="13" y="9" width="3" height="1" fill="#ffffff"/>
+            <rect x="0" y="14" width="15" height="1" fill="#9892cf"/>
+          </svg>
+        </span>
+      </h1>
+    </div>
+  </main>
+
+  <footer class="sig">crafted by <b>shefi</b></footer>
+
+  <script>
+    /* =========================================================
+       1. SUBTLE COSMIC PIXEL SPARKLES (matched to reference pic)
+       ========================================================= */
+    (function initStars() {
+      const canvas = document.getElementById('stars');
+      const ctx = canvas.getContext('2d');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let w, h, stars = [], lastTime = -99, running = false;
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = canvas.width = window.innerWidth * dpr;
+        h = canvas.height = window.innerHeight * dpr;
+        const count = window.innerWidth < 600 ? 34 : 58;
+        const big = Array.from({ length: count }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          s: (Math.random() < 0.35 ? 2.4 : 1.5) * dpr,
+          phase: Math.random() * Math.PI * 2,
+          speed: Math.random() * 0.7 + 0.25,
+          vy: (Math.random() * 0.025 + 0.008) * dpr,
+          square: Math.random() < 0.45
+        }));
+        const tinyCount = window.innerWidth < 600 ? 90 : 170;
+        const tiny = Array.from({ length: tinyCount }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          s: (0.9 + Math.random() * 0.5) * dpr,
+          phase: Math.random() * Math.PI * 2,
+          speed: Math.random() * 1.1 + 0.3,
+          vy: (Math.random() * 0.006 + 0.002) * dpr,
+          square: true,
+          tiny: true,
+          warm: Math.random() < 0.08
+        }));
+        stars = big.concat(tiny);
+      }
+
+      function draw(t) {
+        if (t - lastTime < 33) return;
+        lastTime = t;
+        ctx.clearRect(0, 0, w, h);
+        for (const p of stars) {
+          const tw = Math.sin((t / 1000) * p.speed + p.phase);
+          ctx.globalAlpha = p.tiny ? 0.12 + 0.4 * (0.5 + 0.5 * tw) : Math.max(0.15, 0.42 + 0.45 * tw);
+          ctx.fillStyle = p.tiny ? (p.warm ? '#fcd34d' : '#e4defc') : (p.square ? '#ffffff' : '#c4b5fd');
+          if (p.square) {
+            ctx.fillRect(p.x, p.y, p.s, p.s);
+          } else {
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.s * 0.6, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          if (!reducedMotion) {
+            p.y -= p.vy;
+            if (p.y < -4) {
+              p.y = h + 4;
+              p.x = Math.random() * w;
+            }
+          }
+        }
+      }
+
+      function loop(t) {
+        if (running) {
+          draw(t);
+          requestAnimationFrame(loop);
+        }
+      }
+
+      function start() {
+        if (reducedMotion) {
+          draw(0);
+          return;
+        }
+        if (!running) {
+          running = true;
+          requestAnimationFrame(loop);
+        }
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        running = false;
+        if (!document.hidden) start();
+      });
+
+      window.addEventListener('resize', () => {
+        resize();
+        if (reducedMotion) draw(0);
+      });
+
+      resize();
+      start();
+    })();
+
+    /* =========================================================
+       1b. BACKGROUND COMETS (+ the one hero comet for the finale)
+       ========================================================= */
+    (function initComet() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const canvas = document.getElementById('comet');
+      const ctx = canvas.getContext('2d');
+      let w = 0, h = 0, dpr = 1, timer = 0, raf = 0, last = 0;
+      const comets = [];
+      const bursts = [];
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = canvas.width = Math.round(window.innerWidth * dpr);
+        h = canvas.height = Math.round(window.innerHeight * dpr);
+      }
+
+      function ensureLoop() {
+        if (!raf) { last = 0; raf = requestAnimationFrame(frame); }
+      }
+
+      function drawComet(x, y, ux, uy, tail, fade, r, hot) {
+        const tx = x - ux * tail, ty = y - uy * tail;
+        const nx = -uy, ny = ux;
+        const g = ctx.createLinearGradient(x, y, tx, ty);
+        g.addColorStop(0, 'rgba(255,255,255,0.9)');
+        g.addColorStop(0.22, hot ? 'rgba(252,211,77,0.55)' : 'rgba(196,181,253,0.45)');
+        g.addColorStop(0.6, hot ? 'rgba(167,139,250,0.25)' : 'rgba(124,92,246,0.12)');
+        g.addColorStop(1, 'rgba(124,92,246,0)');
+        ctx.globalAlpha = fade;
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.moveTo(x + nx * r, y + ny * r);
+        ctx.lineTo(tx, ty);
+        ctx.lineTo(x - nx * r, y - ny * r);
+        ctx.arc(x, y, r, Math.atan2(-ny, -nx), Math.atan2(ny, nx), false);
+        ctx.closePath();
+        ctx.fill();
+
+        const gr = (hot ? 16 : 9) * dpr;
+        const glow = ctx.createRadialGradient(x, y, 0, x, y, gr);
+        glow.addColorStop(0, hot ? 'rgba(245,158,11,0.7)' : 'rgba(196,181,253,0.55)');
+        glow.addColorStop(1, 'rgba(196,181,253,0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(x - gr, y - gr, gr * 2, gr * 2);
+
+        ctx.fillStyle = '#ffffff';
+        const hs = (hot ? 2.2 : 1.5) * dpr;
+        ctx.fillRect(x - hs, y - hs, hs * 2, hs * 2);
+        ctx.globalAlpha = 1;
+      }
+
+      function burst(x, y) {
+        const colors = ['#fff3c4', '#fcd34d', '#f59e0b', '#c4b5fd', '#ffffff'];
+        bursts.push({ type: 'flash', x, y, age: 0, max: 380 });
+        bursts.push({ type: 'ring', x, y, age: 0, max: 460 });
+        for (let i = 0; i < 28; i++) {
+          const a = Math.random() * Math.PI * 2;
+          const sp = (70 + Math.random() * 230) * dpr;
+          bursts.push({
+            type: 'spark', x, y, age: 0, max: 450 + Math.random() * 450,
+            vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 30 * dpr,
+            size: (1.5 + Math.random() * 2.2) * dpr,
+            color: colors[(Math.random() * colors.length) | 0]
+          });
+        }
+        ensureLoop();
+      }
+
+      function frame(now) {
+        raf = 0;
+        const dt = last ? Math.min(now - last, 48) : 16;
+        last = now;
+        ctx.clearRect(0, 0, w, h);
+
+        for (let i = comets.length - 1; i >= 0; i--) {
+          const c = comets[i];
+          if (c.hero) {
+            if (!c.t0) c.t0 = now;
+            const p = Math.min(1, (now - c.t0) / c.dur);
+            const e = Math.pow(p, 1.7);
+            c.x = c.sx + (c.X - c.sx) * e;
+            c.y = c.sy + (c.Y - c.sy) * e;
+            if (p >= 1) {
+              comets.splice(i, 1);
+              burst(c.X, c.Y);
+              if (c.onHit) c.onHit(now);
+            } else {
+              drawComet(c.x, c.y, c.ux, c.uy, c.tail, Math.min(1, p * 8), 2.4 * dpr, true);
+            }
+          } else {
+            const step = c.speed * dt;
+            c.x += c.ux * step; c.y += c.uy * step; c.travelled += step;
+            const prog = c.travelled / c.total;
+            if (prog >= 1 || c.y > h + c.tail) { comets.splice(i, 1); continue; }
+            const fade = Math.min(1, prog * 8, (1 - prog) * 5) * c.alpha;
+            drawComet(c.x, c.y, c.ux, c.uy, c.tail, fade, c.r, false);
+          }
+        }
+
+        for (let i = bursts.length - 1; i >= 0; i--) {
+          const b = bursts[i];
+          b.age += dt;
+          const t = b.age / b.max;
+          if (t >= 1) { bursts.splice(i, 1); continue; }
+          if (b.type === 'spark') {
+            b.vy += 220 * dpr * dt / 1000;
+            b.x += b.vx * dt / 1000; b.y += b.vy * dt / 1000;
+            ctx.globalAlpha = 1 - t;
+            ctx.fillStyle = b.color;
+            ctx.fillRect(b.x, b.y, b.size, b.size);
+          } else if (b.type === 'ring') {
+            ctx.globalAlpha = (1 - t) * 0.8;
+            ctx.strokeStyle = '#f59e0b';
+            ctx.lineWidth = 2 * dpr;
+            ctx.beginPath();
+            ctx.arc(b.x, b.y, (6 + 46 * t) * dpr, 0, Math.PI * 2);
+            ctx.stroke();
+          } else {
+            const r = 120 * dpr;
+            const g = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, r);
+            g.addColorStop(0, 'rgba(255,243,196,0.9)');
+            g.addColorStop(0.4, 'rgba(245,158,11,0.35)');
+            g.addColorStop(1, 'rgba(245,158,11,0)');
+            ctx.globalAlpha = (1 - t) * 0.7;
+            ctx.fillStyle = g;
+            ctx.fillRect(b.x - r, b.y - r, r * 2, r * 2);
+          }
+        }
+        ctx.globalAlpha = 1;
+
+        if (comets.length || bursts.length) {
+          raf = requestAnimationFrame(frame);
+        } else {
+          ctx.clearRect(0, 0, w, h);
+          last = 0;
+        }
+      }
+
+      function spawnAmbient(small) {
+        if (document.hidden) { schedule(3000); return; }
+        const dir = Math.random() < 0.7 ? -1 : 1;
+        const ang = (22 + Math.random() * 16) * Math.PI / 180;
+        comets.push({
+          x: dir < 0 ? w * (0.5 + Math.random() * 0.5) : w * Math.random() * 0.5,
+          y: -20 * dpr + Math.random() * h * 0.3,
+          ux: dir * Math.cos(ang), uy: Math.sin(ang),
+          speed: (0.24 + Math.random() * 0.12) * dpr,
+          tail: (small ? 80 : 120 + Math.random() * 70) * dpr,
+          r: (small ? 1.1 : 1.7) * dpr,
+          alpha: small ? 0.7 : 1,
+          total: Math.hypot(w, h) * 1.05, travelled: 0
+        });
+        ensureLoop();
+      }
+
+      function schedule(ms) {
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          spawnAmbient(false);
+          if (Math.random() < 0.3) setTimeout(() => spawnAmbient(true), 500 + Math.random() * 600);
+          schedule();
+        }, ms || 4500 + Math.random() * 4000);
+      }
+
+      // The hero comet: flies from the top-right corner straight at a screen point.
+      window.PlanitFX = {
+        hero(tx, ty, onHit) {
+          const X = tx * dpr, Y = ty * dpr;
+          const sx = w + 80 * dpr, sy = -100 * dpr;
+          const dx = X - sx, dy = Y - sy, len = Math.hypot(dx, dy);
+          comets.push({ hero: true, sx, sy, X, Y, x: sx, y: sy, ux: dx / len, uy: dy / len, dur: 900, t0: 0, tail: 250 * dpr, onHit });
+          ensureLoop();
+        }
+      };
+
+      window.addEventListener('resize', resize);
+      resize();
+      schedule(1000);
+    })();
+
+    /* =========================================================
+       2. CHOREOGRAPHED STORY + FIRE FINALE
+       ========================================================= */
+    (function runStory() {
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const svg = document.getElementById('story-svg');
+      const astro = document.getElementById('astro');
+      const astroUpper = document.getElementById('astro-upper');
+      const astroHead = document.getElementById('astro-head');
+      const astroShadow = document.getElementById('astro-shadow');
+      const legFront = document.getElementById('leg-front');
+      const legBack = document.getElementById('leg-back');
+      const armFront = document.getElementById('arm-front');
+      const armBack = document.getElementById('arm-back');
+      const paperFolded = document.getElementById('paper-folded');
+      const paperOpen = document.getElementById('paper-open');
+      const paperChar = document.getElementById('paper-char');
+      const chair = document.getElementById('chair');
+      const sceneBox = document.getElementById('scene-box');
+      const faceHappy = document.getElementById('astro-face');
+      const facePanic = document.getElementById('face-panic');
+      const fx = document.getElementById('fx');
+      const fireGlow = document.getElementById('fire-glow');
+
+      const easeOutCubic = t => 1 - Math.pow(1 - t, 3);
+      const easeInOutCubic = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      const easeOutBack = t => {
+        const c1 = 1.45;
+        const c3 = c1 + 1;
+        return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+      };
+
+      // Scene 5: Final Resting Pose
+      function applyFinalRestingPose() {
+        chair.setAttribute('transform', 'translate(96, 96)');
+        astro.setAttribute('transform', 'translate(72, 54)');
+        astroShadow.setAttribute('cx', '46');
+        astroShadow.setAttribute('rx', '23');
+
+        legFront.setAttribute('transform', 'translate(6, -2) rotate(-78 56 102)');
+        legBack.setAttribute('transform', 'translate(8, -2) rotate(-72 39 102)');
+
+        astroUpper.setAttribute('transform', 'rotate(-4 48 100)');
+        astroHead.setAttribute('transform', 'translate(0, 1.5) rotate(2.5 48 59)');
+
+        armFront.setAttribute('transform', 'rotate(-68 26 66)');
+        armBack.setAttribute('transform', 'rotate(-54 64 66)');
+
+        paperFolded.setAttribute('opacity', '0');
+        paperOpen.setAttribute('opacity', '1');
+        paperOpen.setAttribute('transform', 'translate(61, 57) scale(1, 1)');
+
+        svg.classList.add('state-reading');
+      }
+
+      if (reducedMotion) {
+        applyFinalRestingPose();
+        return;
+      }
+
+      /* ---------- remember the starting state so the story can replay ---------- */
+      const resettable = ['chair', 'astro', 'astro-upper', 'astro-head', 'leg-front', 'leg-back', 'arm-front', 'arm-back', 'paper-folded', 'paper-open'];
+      const initial = {};
+      resettable.forEach(id => {
+        const el = document.getElementById(id);
+        initial[id] = { t: el.getAttribute('transform'), o: el.getAttribute('opacity') };
+      });
+      const shadowInit = { cx: astroShadow.getAttribute('cx'), rx: astroShadow.getAttribute('rx') };
+
+      /* ---------- fire particles (pixel squares in world space) ---------- */
+      const NS = 'http://www.w3.org/2000/svg';
+      const particles = [];
+      for (let i = 0; i < 120; i++) {
+        const el = document.createElementNS(NS, 'rect');
+        el.setAttribute('opacity', '0');
+        fx.appendChild(el);
+        particles.push({ el, age: 1, max: 1, x: 0, y: 0, vx: 0, vy: 0, size: 2, size0: 2, smoke: false });
+      }
+      let cursor = 0;
+      const heat = ['#fff3c4', '#fcd34d', '#f59e0b', '#ea580c', '#9a3412'];
+
+      function spawn(x, y, vxBias) {
+        for (let k = 0; k < particles.length; k++) {
+          const p = particles[(cursor + k) % particles.length];
+          if (p.age >= p.max) {
+            cursor = (cursor + k + 1) % particles.length;
+            p.age = 0;
+            p.max = 420 + Math.random() * 520;
+            p.x = x; p.y = y;
+            p.vx = (Math.random() - 0.5) * 16 + vxBias;
+            p.vy = -(26 + Math.random() * 46);
+            p.size = p.size0 = 2 + Math.random() * 3.4;
+            p.smoke = Math.random() < 0.18;
+            return;
+          }
+        }
+      }
+
+      function stepParticles(dt) {
+        for (const p of particles) {
+          if (p.age >= p.max) continue;
+          p.age += dt * 1000;
+          const t = p.age / p.max;
+          if (t >= 1) { p.el.setAttribute('opacity', '0'); continue; }
+          p.x += p.vx * dt; p.y += p.vy * dt;
+          let fill, op, size;
+          if (p.smoke && t > 0.35) {
+            fill = '#4b3f7a'; op = 0.5 * (1 - t); size = p.size0 * (1 + 0.8 * t);
+          } else {
+            fill = heat[Math.min(4, Math.floor(t * 5))];
+            op = t < 0.8 ? 1 : (1 - t) / 0.2;
+            size = p.size0 * (1 - 0.55 * t);
+          }
+          p.el.setAttribute('x', (Math.round(p.x * 2) / 2).toFixed(1));
+          p.el.setAttribute('y', (Math.round(p.y * 2) / 2).toFixed(1));
+          p.el.setAttribute('width', size.toFixed(1));
+          p.el.setAttribute('height', size.toFixed(1));
+          p.el.setAttribute('fill', fill);
+          p.el.setAttribute('opacity', op.toFixed(2));
+        }
+      }
+
+      function resetScene() {
+        resettable.forEach(id => {
+          const el = document.getElementById(id);
+          const st = initial[id];
+          if (st.t === null) el.removeAttribute('transform'); else el.setAttribute('transform', st.t);
+          if (st.o === null) el.removeAttribute('opacity'); else el.setAttribute('opacity', st.o);
+        });
+        astroShadow.setAttribute('cx', shadowInit.cx);
+        astroShadow.setAttribute('rx', shadowInit.rx);
+        paperChar.setAttribute('opacity', '0');
+        facePanic.setAttribute('display', 'none');
+        faceHappy.removeAttribute('display');
+        fireGlow.setAttribute('opacity', '0');
+        svg.classList.remove('state-reading');
+        particles.forEach(p => { p.age = p.max; p.el.setAttribute('opacity', '0'); });
+      }
+
+      /* ---------- scene timing ---------- */
+      const T1_WALK_END   = 2400;
+      const T2_CHAIR_START= 1500;
+      const T2_CHAIR_END  = 3000;
+      const T3_TURN_END   = 3550;
+      const T3_SIT_END    = 4550;
+      const T4_REACH_END  = 5150;
+      const T4_UNFOLD_END = 6050;
+      const FINALE_DELAY  = 600;  // reading time before the comet arrives
+      const INTRO_SPEED   = 1.8;  // walk-in / sit / read plays this much faster
+      const FINALE_SPEED  = 1.7;  // fire + run plays this much faster
+
+      let startTime = null;
+      let finished = false;
+      let finaleActive = false;
+      let loopTimer = 0;
+
+      function animate(now) {
+        if (!startTime) startTime = now;
+        const elapsed = (now - startTime) * INTRO_SPEED;
+
+        // SCENE 1: THE ENTRANCE
+        if (elapsed <= T1_WALK_END) {
+          const p = easeOutCubic(elapsed / T1_WALK_END);
+          const x = -90 + (70 - (-90)) * p;
+
+          const strideSpeed = 0.0135;
+          const strideAmp = Math.sin(elapsed * strideSpeed) * (1 - Math.pow(p, 3));
+          const bobY = Math.abs(Math.sin(elapsed * strideSpeed)) * -3.5 * (1 - Math.pow(p, 3));
+
+          astro.setAttribute('transform', `translate(${x.toFixed(2)}, ${(44 + bobY).toFixed(2)})`);
+          legFront.setAttribute('transform', `rotate(${(strideAmp * 26).toFixed(1)} 56 102)`);
+          legBack.setAttribute('transform', `rotate(${(-strideAmp * 26).toFixed(1)} 39 102)`);
+
+          armBack.setAttribute('transform', `rotate(${(strideAmp * 20).toFixed(1)} 64 66)`);
+          armFront.setAttribute('transform', `rotate(${(-6 + strideAmp * 3).toFixed(1)} 26 66)`);
+          astroUpper.setAttribute('transform', `rotate(${(2.5 - p * 2.5).toFixed(1)} 48 100)`);
+          astroHead.setAttribute('transform', `rotate(${(strideAmp * 2.5).toFixed(1)} 48 59)`);
+        }
+
+        // SCENE 2: THE CHAIR ARRIVES
+        if (elapsed >= T2_CHAIR_START && elapsed <= T2_CHAIR_END) {
+          const p = easeOutBack((elapsed - T2_CHAIR_START) / (T2_CHAIR_END - T2_CHAIR_START));
+          const chairX = 275 + (96 - 275) * p;
+          const tilt = (1 - Math.min(1, (elapsed - T2_CHAIR_START) / 1100)) * -3.5;
+          chair.setAttribute('transform', `translate(${chairX.toFixed(2)}, 96) rotate(${tilt.toFixed(2)} 23 78)`);
+        } else if (elapsed > T2_CHAIR_END) {
+          chair.setAttribute('transform', 'translate(96, 96)');
+        }
+
+        // SCENE 3: SITTING DOWN
+        if (elapsed > T1_WALK_END && elapsed <= T3_TURN_END) {
+          const p = easeInOutCubic((elapsed - T1_WALK_END) / (T3_TURN_END - T1_WALK_END));
+          const x = 70 + (76 - 70) * p;
+          const turnSway = Math.sin(p * Math.PI) * -4;
+          astro.setAttribute('transform', `translate(${x.toFixed(2)}, 44)`);
+          astroUpper.setAttribute('transform', `rotate(${turnSway.toFixed(1)} 48 100)`);
+          astroHead.setAttribute('transform', `rotate(${(Math.sin(p * Math.PI) * 6).toFixed(1)} 48 59)`);
+          legFront.setAttribute('transform', 'rotate(0 56 102)');
+          legBack.setAttribute('transform', 'rotate(0 39 102)');
+        } else if (elapsed > T3_TURN_END && elapsed <= T3_SIT_END) {
+          const p = easeInOutCubic((elapsed - T3_TURN_END) / (T3_SIT_END - T3_TURN_END));
+
+          const x = 76 + (72 - 76) * p;
+          const y = 44 + (54 - 44) * p;
+          astro.setAttribute('transform', `translate(${x.toFixed(2)}, ${y.toFixed(2)})`);
+
+          const frontLegAngle = -78 * p;
+          const backLegAngle = -72 * p;
+          legFront.setAttribute('transform', `translate(${(6 * p).toFixed(1)}, ${(-2 * p).toFixed(1)}) rotate(${frontLegAngle.toFixed(1)} 56 102)`);
+          legBack.setAttribute('transform', `translate(${(8 * p).toFixed(1)}, ${(-2 * p).toFixed(1)}) rotate(${backLegAngle.toFixed(1)} 39 102)`);
+
+          const lean = Math.sin(p * Math.PI) * 8 - 4 * p;
+          astroUpper.setAttribute('transform', `rotate(${lean.toFixed(1)} 48 100)`);
+          astroShadow.setAttribute('cx', (48 - 2 * p).toFixed(1));
+          astroShadow.setAttribute('rx', (25 - 2 * p).toFixed(1));
+        }
+
+        // SCENE 4: NEWSPAPER TIME
+        if (elapsed > T3_SIT_END && elapsed <= T4_REACH_END) {
+          const p = easeInOutCubic((elapsed - T3_SIT_END) / (T4_REACH_END - T3_SIT_END));
+
+          armFront.setAttribute('transform', `rotate(${(-6 - 52 * p).toFixed(1)} 26 66)`);
+          armBack.setAttribute('transform', `rotate(${(-44 * p).toFixed(1)} 64 66)`);
+
+          const px = 30 + 26 * p;
+          const py = 79 - 11 * p;
+          const prot = -12 + 12 * p;
+          paperFolded.setAttribute('transform', `translate(${px.toFixed(1)}, ${py.toFixed(1)}) rotate(${prot.toFixed(1)})`);
+          astroHead.setAttribute('transform', `translate(0, ${(1.5 * p).toFixed(1)}) rotate(${(2.5 * p).toFixed(1)} 48 59)`);
+        } else if (elapsed > T4_REACH_END && elapsed <= T4_UNFOLD_END) {
+          const p = easeOutBack((elapsed - T4_REACH_END) / (T4_UNFOLD_END - T4_REACH_END));
+          const linearP = Math.min(1, (elapsed - T4_REACH_END) / (T4_UNFOLD_END - T4_REACH_END));
+
+          paperFolded.setAttribute('opacity', Math.max(0, 1 - linearP * 3).toFixed(2));
+          paperOpen.setAttribute('opacity', Math.min(1, linearP * 2.5).toFixed(2));
+
+          const sx = 0.08 + 0.92 * Math.max(0, p);
+          const sy = 0.72 + 0.28 * Math.min(1, linearP);
+          const py = 64 - 7 * Math.min(1, linearP);
+          paperOpen.setAttribute('transform', `translate(${(61 + 21 * (1 - sx)).toFixed(2)}, ${(py + 22 * (1 - sy)).toFixed(2)}) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`);
+
+          armFront.setAttribute('transform', `rotate(${(-58 - 10 * linearP).toFixed(1)} 26 66)`);
+          armBack.setAttribute('transform', `rotate(${(-44 - 10 * linearP).toFixed(1)} 64 66)`);
+        }
+
+        // SCENE 5: FINAL RESTING POSE
+        if (elapsed > T4_UNFOLD_END && !finished) {
+          finished = true;
+          applyFinalRestingPose();
+          scheduleFinale();
+          return;
+        }
+
+        if (!finished) {
+          requestAnimationFrame(animate);
+        }
+      }
+
+      /* =========================================================
+         FINALE: comet hits the newspaper, it burns, he runs off
+         ========================================================= */
+      let fT0 = 0, fLast = 0, runX = 76, runPhase = 0, burn = 0;
+      let paperGone = false, exited = false, emitAcc = 0, armRaise = 0;
+
+      function scheduleFinale() {
+        clearTimeout(loopTimer);
+        loopTimer = setTimeout(startFinale, FINALE_DELAY);
+      }
+
+      function startFinale() {
+        if (document.hidden) { loopTimer = setTimeout(startFinale, 1500); return; }
+        finaleActive = true;
+        const r = paperOpen.getBoundingClientRect();
+        const tx = r.left + r.width * 0.5, ty = r.top + r.height * 0.42;
+        if (window.PlanitFX) window.PlanitFX.hero(tx, ty, ignite);
+        else ignite(performance.now());
+      }
+
+      function ignite(now) {
+        svg.classList.remove('state-reading');
+        fT0 = now; fLast = now;
+        runX = 76; runPhase = 0; burn = 0.12; paperGone = false; exited = false; emitAcc = 0; armRaise = 0;
+        const r = paperOpen.getBoundingClientRect();
+        const sr = svg.getBoundingClientRect(), k = sr.width / 240;
+        for (let i = 0; i < 26; i++) {
+          spawn((r.left + Math.random() * r.width - sr.left) / k, (r.top + Math.random() * r.height * 0.6 - sr.top) / k, 0);
+        }
+        requestAnimationFrame(finaleLoop);
+      }
+
+      function updatePose(t, dt) {
+        if (t >= 220 && facePanic.getAttribute('display') === 'none') {
+          facePanic.removeAttribute('display');
+          faceHappy.setAttribute('display', 'none');
+        }
+
+        burn = Math.min(1, 0.12 + t / 2600);
+        if (!paperGone) {
+          paperChar.setAttribute('opacity', (burn * 0.88).toFixed(2));
+          if (t > 2800) {
+            const o = Math.max(0, 1 - (t - 2800) / 350);
+            paperOpen.setAttribute('opacity', o.toFixed(2));
+            if (o <= 0) paperGone = true;
+          }
+        }
+
+        if (t < 500) {
+          // 1. startle: lean back, arms jerk up
+          const p = easeOutCubic(t / 500);
+          const shake = Math.sin(t * 0.07) * 1.2;
+          astroUpper.setAttribute('transform', `rotate(${(-4 - 9 * p + shake).toFixed(1)} 48 100)`);
+          astroHead.setAttribute('transform', `translate(0, ${(1.5 - 1.5 * p).toFixed(1)}) rotate(${(2.5 - 9 * p + shake).toFixed(1)} 48 59)`);
+          armFront.setAttribute('transform', `rotate(${(-68 - 12 * p).toFixed(1)} 26 66)`);
+          armBack.setAttribute('transform', `rotate(${(-54 - 12 * p).toFixed(1)} 64 66)`);
+        } else if (t < 1050) {
+          // 2. jump up out of the chair
+          const p = (t - 500) / 550, e = easeInOutCubic(p);
+          const x = 72 + 4 * e, y = 54 - 10 * e - 14 * Math.sin(p * Math.PI);
+          astro.setAttribute('transform', `translate(${x.toFixed(2)}, ${y.toFixed(2)})`);
+          legFront.setAttribute('transform', `translate(${(6 * (1 - e)).toFixed(1)}, ${(-2 * (1 - e)).toFixed(1)}) rotate(${(-78 * (1 - e)).toFixed(1)} 56 102)`);
+          legBack.setAttribute('transform', `translate(${(8 * (1 - e)).toFixed(1)}, ${(-2 * (1 - e)).toFixed(1)}) rotate(${(-72 * (1 - e)).toFixed(1)} 39 102)`);
+          const shake = Math.sin(t * 0.07) * 1.2;
+          astroUpper.setAttribute('transform', `rotate(${(-13 + 21 * e).toFixed(1)} 48 100)`);
+          astroHead.setAttribute('transform', `rotate(${(-6.5 + 8.5 * e + shake).toFixed(1)} 48 59)`);
+          armFront.setAttribute('transform', `rotate(${(-80 + shake * 2).toFixed(1)} 26 66)`);
+          armBack.setAttribute('transform', `rotate(${(-66 - shake * 2).toFixed(1)} 64 66)`);
+          astroShadow.setAttribute('cx', (46 + 2 * e).toFixed(1));
+          astroShadow.setAttribute('rx', (23 + 2 * e).toFixed(1));
+          runX = 76;
+        } else {
+          // 3. run away
+          const rt = t - 1050;
+          const ramp = Math.min(1, rt / 450);
+          runX += 150 * ramp * dt / 1000;
+          runPhase += dt * (0.012 + 0.022 * ramp);
+          const s = Math.sin(runPhase);
+          astro.setAttribute('transform', `translate(${runX.toFixed(2)}, ${(44 - Math.abs(s) * 5).toFixed(2)})`);
+          legFront.setAttribute('transform', `rotate(${(s * 38).toFixed(1)} 56 102)`);
+          legBack.setAttribute('transform', `rotate(${(-s * 38).toFixed(1)} 39 102)`);
+          astroUpper.setAttribute('transform', `rotate(${(10 + s * 1.5).toFixed(1)} 48 100)`);
+          astroHead.setAttribute('transform', `rotate(${(-2 + s * 2).toFixed(1)} 48 59)`);
+          if (!paperGone) {
+            armFront.setAttribute('transform', `rotate(${(-78 + s * 5).toFixed(1)} 26 66)`);
+            armBack.setAttribute('transform', `rotate(${(-64 - s * 5).toFixed(1)} 64 66)`);
+          } else {
+            armRaise = Math.min(1, armRaise + dt / 300);
+            armFront.setAttribute('transform', `rotate(${(-78 - 72 * armRaise + s * 14 * armRaise).toFixed(1)} 26 66)`);
+            armBack.setAttribute('transform', `rotate(${(-64 - 76 * armRaise - s * 14 * armRaise).toFixed(1)} 64 66)`);
+          }
+          const ar = astro.getBoundingClientRect();
+          if (ar.left > window.innerWidth + 20 || rt > 9000) exited = true;
+        }
+      }
+
+      function emitFire(dt, now) {
+        if (exited) { fireGlow.setAttribute('opacity', '0'); return; }
+        const sr = svg.getBoundingClientRect(), k = sr.width / 240;
+        const bias = (fLast - fT0) * FINALE_SPEED >= 1050 ? -22 : 0;
+        const flicker = 0.85 + 0.15 * Math.sin(now * 0.03);
+
+        function from(rect, share, rate, topOnly) {
+          emitAcc += rate * dt / 1000;
+          while (emitAcc >= 1) {
+            emitAcc -= 1;
+            const px = rect.left + Math.random() * rect.width;
+            const py = rect.top + Math.random() * rect.height * share + (topOnly ? 0 : 0);
+            spawn((px - sr.left) / k, (py - sr.top) / k, bias);
+          }
+        }
+
+        if (!paperGone) {
+          const r = paperOpen.getBoundingClientRect();
+          from(r, 0.55, 40 + 90 * burn);
+          fireGlow.setAttribute('cx', ((r.left + r.width / 2 - sr.left) / k).toFixed(1));
+          fireGlow.setAttribute('cy', ((r.top + r.height * 0.4 - sr.top) / k).toFixed(1));
+          fireGlow.setAttribute('opacity', (Math.min(1, burn + 0.2) * 0.75 * flicker).toFixed(2));
+        } else {
+          const r1 = armFront.getBoundingClientRect();
+          const r2 = armBack.getBoundingClientRect();
+          from(r1, 0.35, 55);
+          from(r2, 0.35, 55);
+          fireGlow.setAttribute('cx', ((r1.left + r1.width / 2 - sr.left) / k).toFixed(1));
+          fireGlow.setAttribute('cy', ((r1.top + r1.height * 0.2 - sr.top) / k).toFixed(1));
+          fireGlow.setAttribute('opacity', (0.55 * flicker).toFixed(2));
+        }
+      }
+
+      function finaleLoop(now) {
+        const t = (now - fT0) * FINALE_SPEED;
+        const dt = Math.min(now - fLast, 40);
+        fLast = now;
+        if (!exited) { updatePose(t, dt * FINALE_SPEED); emitFire(dt, now); }
+        else fireGlow.setAttribute('opacity', '0');
+        stepParticles(dt / 1000);
+        if (exited && particles.every(p => p.age >= p.max)) {
+          clearTimeout(loopTimer);
+          loopTimer = setTimeout(() => { finaleActive = false; run(); }, 1800);
+          return;
+        }
+        requestAnimationFrame(finaleLoop);
+      }
+
+      function run() {
+        resetScene();
+        startTime = null;
+        finished = false;
+        requestAnimationFrame(animate);
+      }
+
+      run();
+
+      // Tap interaction in resting state: subtle newspaper rustle
+      sceneBox.addEventListener('click', () => {
+        if (!finished || finaleActive) return;
+        paperOpen.animate(
+          [
+            { transform: 'translate(61px, 57px) scale(1, 1) rotate(0deg)' },
+            { transform: 'translate(61px, 53px) scale(1.03, 0.97) rotate(-2deg)' },
+            { transform: 'translate(61px, 57px) scale(1, 1) rotate(0deg)' }
+          ],
+          { duration: 380, easing: 'ease-out' }
+        );
+      });
+    })();
+  </script>
+</body>
+</html>
